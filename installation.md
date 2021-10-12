@@ -29,21 +29,22 @@ You may follow the [Spring](https://docs.spring.io/spring-boot/docs/current/refe
 
 ```
 # MySQL database parameter
-spring.datasource.url: jdbc:mysql://localhost:3306/purl_server?serverTimezone=Europe/Berlin
-spring.datasource.username:the_user
-spring.datasource.password:the_password
+spring.datasource.url=jdbc:mysql://localhost:3306/purl_server?serverTimezone=Europe/Berlin
+spring.datasource.username=the_user
+spring.datasource.password=the_password
 
 # E-mail server configuration
 spring.mail.host=email.my-institution.de
 spring.mail.username=email_user
 spring.mail.password=email_password
+purl_server.mail.from=email_user@my-institution.de
 ```
 
-Now you may start the application for the first time: 
+Now you may start the application for the first time:
 
 ``java -jar purl_server-0.x.y.jar``
 
-The PURL server application was build as _fully executable jar_. 
+The PURL server application was build as _fully executable jar_.
 To install it in a production enviroment you may follow the [Spring Boot guidelines](https://docs.spring.io/spring-boot/docs/current/reference/html/deployment.html#deployment.installing) and register it as a service.
 
 ## Configuration of the web application
@@ -52,13 +53,11 @@ To install it in a production enviroment you may follow the [Spring Boot guideli
 
 The initial login is *admin / admin*.
 
-Goto *User / Seach for a User* search for *admin* and provider a proper name, institution and E-mail address it.
-After that you  may 
+Goto *User / Seach for a User* search for *admin* and provider a proper name, institution and e-mail address.
+After that you  may reset the password through the "reset password" link on the login page.
 
 ===
 TODO
-- references to Spring Boot documentatation
-- application_default.properties
 - configure as service
 - support for HTPPS
    a) application on port 443 + certificate configuration with Spring
