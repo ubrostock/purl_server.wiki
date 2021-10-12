@@ -5,7 +5,7 @@ Before implementing this PURL server we had been using the software
 The following SQL statements may be used to migrate the data from the old 
 PURLZ database into our new database scheme.
 Please keep in mind that this migration is tailored to the use cases
-at out institution (e.g. only a subset of the PURL types is used 
+at our institution (e.g. only a subset of the PURL types is used 
 and there are no user groups).
 
 After copying the data all active users need to reset their passwords 
