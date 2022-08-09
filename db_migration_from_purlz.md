@@ -56,12 +56,10 @@ INSERT INTO purl_server.purl
 ```
 
 #### Copy PURL history
-** TODO: add user_id **
-
 ```
 DELETE FROM purl_server.purlhistory WHERE TRUE;
 INSERT INTO purl_server.purlhistory
-  SELECT z_id, p_id,
+  SELECT z_id, p_id, u_id,
      (CASE WHEN type='302' THEN 'FOUND_302' 
           WHEN type='partial' THEN 'PARTIAL_302'
           WHEN type='410' THEN 'GONE_410'
