@@ -42,7 +42,7 @@ DELETE FROM purl_server.purl WHERE TRUE;
 INSERT INTO purl_server.purl
     SELECT z_id, p_id,
         (SELECT d.z_id FROM purlz.domains d WHERE LOCATE(d.d_id, p.p_id) = 1) as domain_id,
-        (CASE WHEN type='302' THEN 'FOUND_302' 
+        (CASE WHEN type='302' THEN 'REDIRECT_302' 
               WHEN type='partial' THEN 'PARTIAL_302'
               WHEN type='410' THEN 'GONE_410'
               ELSE NULL END) as type,
@@ -60,7 +60,7 @@ INSERT INTO purl_server.purl
 DELETE FROM purl_server.purlhistory WHERE TRUE;
 INSERT INTO purl_server.purlhistory
   SELECT z_id, p_id, u_id,
-     (CASE WHEN type='302' THEN 'FOUND_302' 
+     (CASE WHEN type='302' THEN 'REDIRECT_302' 
           WHEN type='partial' THEN 'PARTIAL_302'
           WHEN type='410' THEN 'GONE_410'
           ELSE NULL END) as type,
