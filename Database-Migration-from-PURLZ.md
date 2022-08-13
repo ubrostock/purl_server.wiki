@@ -1,5 +1,3 @@
-# Database Migration from PURLZ
-
 Before implementing this PURL server we had been using the software 
 [PURLZ](http://www.purlz.org/), which is no longer actively maintained.
 The following SQL statements may be used to migrate the data from the old 
