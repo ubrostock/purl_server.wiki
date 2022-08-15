@@ -12,31 +12,31 @@ through the web application.
 
 #### Copy users (but keep admin)
 ```
-DELETE FROM purl_server.user WHERE id > 1;
+DELETE FROM purl_server.user WHERE id > 0;
 INSERT INTO purl_server.user
     SELECT z_id, userid, '0000', NULL, admin, 
            fullname, affiliation,email, justification,
            created, lastmodified,
            (CASE WHEN created=lastmodified THEN 'CREATED'
               ELSE 'MODIFIED' END) as status
-    FROM purlz.users WHERE z_id > 1;
+    FROM purlz.users WHERE z_id > 0;
 ```
 #### Copy domains
 ```
-DELETE FROM purl_server.domain WHERE true;
+DELETE FROM purl_server.domain WHERE id > 0;
 INSERT INTO purl_server.domain 
    SELECT z_id, d_id, NAME, '', created, lastmodified,'MODIFIED' FROM purlz.domains;
 ```
 #### Copy domain user relation
 ```
-DELETE FROM purl_server.domainuser WHERE TRUE;
+DELETE FROM purl_server.domainuser WHERE id > 0;
 INSERT INTO purl_server.domainuser
    SELECT z_id, d_id, w_id, TRUE, TRUE FROM purlz.domainwriters;
 ```
  
 #### Copy PURLs
 ```
-DELETE FROM purl_server.purl WHERE TRUE;
+DELETE FROM purl_server.purl WHERE id > 0;
 INSERT INTO purl_server.purl
     SELECT z_id, p_id,
         (SELECT d.z_id FROM purlz.domains d WHERE LOCATE(d.d_id, p.p_id) = 1) as domain_id,
@@ -55,7 +55,7 @@ INSERT INTO purl_server.purl
 
 #### Copy PURL history
 ```
-DELETE FROM purl_server.purlhistory WHERE TRUE;
+DELETE FROM purl_server.purlhistory WHERE id > 0;
 INSERT INTO purl_server.purlhistory
   SELECT z_id, p_id, u_id,
      (CASE WHEN type='302' THEN 'REDIRECT_302' 
