@@ -12,7 +12,7 @@ through the web application.
 
 #### Copy users (but keep admin)
 ```
-DELETE FROM purl_server.user WHERE id > 0;
+DELETE FROM purl_server.user WHERE id > 1;
 INSERT INTO purl_server.user
     SELECT z_id, userid, '0000', NULL, admin, 
            fullname, affiliation,email, justification,
