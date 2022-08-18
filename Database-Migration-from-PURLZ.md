@@ -19,7 +19,7 @@ INSERT INTO purl_server.user
            created, lastmodified,
            (CASE WHEN created=lastmodified THEN 'CREATED'
               ELSE 'MODIFIED' END) as status
-    FROM purlz.users WHERE z_id > 0;
+    FROM purlz.users WHERE z_id > 1;
 ```
 #### Copy domains
 ```
